@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101010">
+<title>BAGUNÇA PLAY</title>
+<style>
+:root{--bg:#101010;--panel:#1b1b1b;--muted:#a7a7a7;--white:#f7f7f7}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,Helvetica,sans-serif}
+header{height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 5%;background:#101010;position:sticky;top:0;z-index:5;border-bottom:1px solid #292929}
+.brand{font-size:21px;font-weight:800;letter-spacing:.5px}.brand span{font-weight:400;color:#aaa}
+button{border:0;cursor:pointer;font:inherit}.search{background:#242424;color:white;border:1px solid #444;border-radius:50%;width:42px;height:42px;font-size:20px}
+nav{display:flex;gap:24px;align-items:center;color:#ccc;font-size:14px}nav a{color:inherit;text-decoration:none}nav a:hover{color:white}
+main{max-width:1250px;margin:auto;padding-bottom:80px}
+.hero{min-height:430px;display:flex;align-items:end;padding:5%;position:relative;overflow:hidden;background:linear-gradient(90deg,rgba(0,0,0,.94),rgba(0,0,0,.45) 58%,rgba(0,0,0,.12)),linear-gradient(0deg,#101010 0%,transparent 55%),url('') center/cover,#333}
+.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 70% 30%,#666 0,#292929 35%,#111 75%);z-index:0}
+.hero-content{position:relative;z-index:1;max-width:540px}.eyebrow{font-size:12px;letter-spacing:2px;color:#c5c5c5;text-transform:uppercase}
+h1{font-size:clamp(38px,7vw,68px);margin:12px 0 8px;letter-spacing:-2px}.hero p{color:#ddd;line-height:1.5;max-width:500px;font-size:16px}
+.actions{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}.primary,.secondary{padding:13px 22px;border-radius:28px;font-weight:700}.primary{background:#fff;color:#111}.secondary{background:#242424;color:white;border:1px solid #666}
+.section{padding:26px 5% 5px}.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.section h2{font-size:22px;margin:0}.see{color:#aaa;font-size:13px}
+.rail{display:flex;gap:14px;overflow-x:auto;padding:2px 1px 16px;scrollbar-width:thin}.card{flex:0 0 155px;cursor:pointer}.poster{height:220px;border-radius:8px;background:linear-gradient(145deg,#555,#171717 65%);display:flex;align-items:end;padding:12px;position:relative;overflow:hidden;border:1px solid #333}.poster:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.75),transparent 65%)}.poster strong{position:relative;font-size:13px;letter-spacing:1px}.poster.gabriela{background:linear-gradient(145deg,#725b37,#242019 70%)}.poster.lendas{background:linear-gradient(145deg,#4b4b4b,#151515 70%)}.poster.costuras{background:linear-gradient(145deg,#685044,#201a18 70%)}.poster.mjp{background:linear-gradient(145deg,#68604e,#1d1b17 70%)}
+.card-title{font-size:14px;font-weight:700;margin:9px 0 4px}.meta{font-size:12px;color:var(--muted)}
+footer{border-top:1px solid #292929;color:#888;text-align:center;padding:25px;font-size:12px}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:10;align-items:center;justify-content:center;padding:18px}.modal.open{display:flex}.dialog{background:#1b1b1b;border:1px solid #444;border-radius:14px;max-width:560px;width:100%;padding:24px;position:relative}.close{position:absolute;right:16px;top:12px;background:none;color:white;font-size:25px}.dialog h2{margin-top:4px}.dialog p{color:#ccc;line-height:1.5}.episodes{display:grid;gap:9px;margin-top:18px}.episode{padding:13px;background:#292929;border-radius:8px;color:#ddd;font-size:14px}
+.searchbox{display:none;padding:15px 5%;background:#181818}.searchbox.open{display:block}.searchbox input{width:100%;padding:13px 15px;background:#292929;border:1px solid #555;border-radius:8px;color:white;font-size:16px}
+@media(max-width:650px){header{padding:0 4%}nav{gap:12px;font-size:12px}.brand{font-size:18px}.hero{min-height:390px;padding:8% 5%}.hero p{font-size:14px}.section{padding-left:5%;padding-right:5%}.card{flex-basis:135px}.poster{height:195px}}
+@media(max-width:420px){nav a:nth-child(2),nav a:nth-child(3){display:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">BAGUNÇA <span>PLAY</span></div>
+  <nav><a href="#inicio">Início</a><a href="#novelas">Novelas</a><a href="#minisseries">Minisséries</a><a href="#filmes">Filmes</a></nav>
+  <button class="search" aria-label="Pesquisar" onclick="toggleSearch()">⌕</button>
+</header>
+<div class="searchbox" id="searchbox"><input id="searchInput" placeholder="Buscar produções..." oninput="filterCards()"></div>
+<main id="inicio">
+  <section class="hero">
+    <div class="hero-content">
+      <div class="eyebrow">BAGUNÇA FILMADA APRESENTA</div>
+      <h1>Gabriela</h1>
+      <div class="eyebrow">NOVELA • ADAPTAÇÃO • 2027</div>
+      <p>Uma história de encontros, mudanças e novos caminhos em Ilhéus. Conheça as produções originais da Bagunça Filmada.</p>
+      <div class="actions"><button class="primary" onclick="openProduction('Gabriela — Cravo e Canela')">▶ &nbsp; ASSISTIR</button><button class="secondary" onclick="openProduction('Gabriela — Cravo e Canela')">＋ &nbsp; DETALHES</button></div>
+    </div>
+  </section>
+  <section class="section" id="novelas"><div class="section-head"><h2>Novelas</h2><span class="see">Ver catálogo ›</span></div><div class="rail">
+    <article class="card" data-name="Gabriela Cravo e Canela" onclick="openProduction('Gabriela — Cravo e Canela')"><div class="poster gabriela"><strong>GABRIELA</strong></div><div class="card-title">Gabriela — Cravo e Canela</div><div class="meta">Adaptação • Em produção</div></article>
+    <article class="card" data-name="Maria José e Pedro" onclick="openProduction('Maria José e Pedro')"><div class="poster mjp"><strong>MARIA JOSÉ & PEDRO</strong></div><div class="card-title">Maria José e Pedro</div><div class="meta">Especial • 2026</div></article>
+  </div></section>
+  <section class="section" id="minisseries"><div class="section-head"><h2>Minisséries</h2><span class="see">Ver catálogo ›</span></div><div class="rail">
+    <article class="card" data-name="Lendas" onclick="openProduction('Lendas')"><div class="poster lendas"><strong>LENDAS</strong></div><div class="card-title">Lendas</div><div class="meta">Minissérie • Várias temporadas</div></article>
+    <article class="card" data-name="Entre Costuras e Botões" onclick="openProduction('Entre Costuras e Botões')"><div class="poster costuras"><strong>ENTRE COSTURAS E BOTÕES</strong></div><div class="card-title">Entre Costuras e Botões</div><div class="meta">Minissérie • Em desenvolvimento</div></article>
+    <article class="card" data-name="A Colina" onclick="openProduction('A Colina')"><div class="poster"><strong>A COLINA</strong></div><div class="card-title">A Colina</div><div class="meta">Minissérie</div></article>
+  </div></section>
+  <section class="section" id="filmes"><div class="section-head"><h2>Filmes e especiais</h2><span class="see">Ver catálogo ›</span></div><div class="rail">
+    <article class="card" data-name="O Vulto da Cruz" onclick="openProduction('O Vulto da Cruz')"><div class="poster"><strong>O VULTO DA CRUZ</strong></div><div class="card-title">O Vulto da Cruz</div><div class="meta">Curta-metragem</div></article>
+    <article class="card" data-name="Bastidores da Bagunça" onclick="openProduction('Bastidores da Bagunça')"><div class="poster"><strong>BASTIDORES</strong></div><div class="card-title">Bastidores da Bagunça</div><div class="meta">Especial</div></article>
+  </div></section>
+</main>
+<footer>BAGUNÇA PLAY · Uma plataforma BAGUNÇA FILMADA</footer>
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="dialog"><button class="close" onclick="closeModal()">×</button><div class="eyebrow">BAGUNÇA FILMADA</div><h2 id="modalTitle">Produção</h2><p id="modalDesc">Detalhes da produção.</p><div class="episodes"><div class="episode">Os episódios e vídeos serão adicionados aqui.</div></div></div></div>
+<script>
+function toggleSearch(){document.getElementById('searchbox').classList.toggle('open');document.getElementById('searchInput').focus()}
+function filterCards(){const q=document.getElementById('searchInput').value.toLowerCase();document.querySelectorAll('.card').forEach(c=>c.style.display=c.dataset.name.toLowerCase().includes(q)?'block':'none')}
+function openProduction(name){document.getElementById('modalTitle').textContent=name;document.getElementById('modalDesc').textContent='Esta é a página demonstrativa de '+name+'. Aqui serão colocadas a sinopse oficial, a capa, as temporadas e os episódios.';document.getElementById('modal').classList.add('open')}
+function closeModal(){document.getElementById('modal').classList.remove('open')}
+</script>
+</body></html>
